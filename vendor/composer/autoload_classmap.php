@@ -30,6 +30,7 @@ return array(
     'App\\Http\\Controllers\\Agents\\PortalController' => $baseDir . '/app/Http/Controllers/Agents/PortalController.php',
     'App\\Http\\Controllers\\AuthController' => $baseDir . '/app/Http/Controllers/AuthController.php',
     'App\\Http\\Controllers\\Controller' => $baseDir . '/app/Http/Controllers/Controller.php',
+    'App\\Http\\Controllers\\NewsletterImageController' => $baseDir . '/app/Http/Controllers/NewsletterImageController.php',
     'App\\Http\\Controllers\\PublicQuoteController' => $baseDir . '/app/Http/Controllers/PublicQuoteController.php',
     'App\\Http\\Controllers\\ServicePageController' => $baseDir . '/app/Http/Controllers/ServicePageController.php',
     'App\\Http\\Controllers\\SubscriberController' => $baseDir . '/app/Http/Controllers/SubscriberController.php',
