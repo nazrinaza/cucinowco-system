@@ -18,6 +18,7 @@ use App\Http\Controllers\Admin\StaffController;
 use App\Http\Controllers\Admin\UserController;
 use App\Http\Controllers\Admin\WhatsAppEnquiryController;
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\NewsletterImageController;
 use App\Http\Controllers\PublicQuoteController;
 use App\Http\Controllers\ServicePageController;
 use App\Http\Controllers\SubscriberController;
@@ -59,6 +60,13 @@ Route::get('/sitemap.xml', function () {
         ->header('Content-Type', 'application/xml; charset=UTF-8');
 })->name('sitemap');
 Route::view('/resend/webhook', 'resend-webhook-status')->name('resend.webhook.status');
+Route::get('/storage/newsletters/{year}/{month}/{filename}', NewsletterImageController::class)
+    ->where([
+        'year' => '[0-9]{4}',
+        'month' => '(?:0[1-9]|1[0-2])',
+        'filename' => '[A-Za-z0-9][A-Za-z0-9_-]{0,200}\.(?:jpg|jpeg|png|webp)',
+    ])
+    ->name('newsletter.images.show');
 Route::get('/webhooks/whatsapp', [WhatsAppWebhookController::class, 'verify'])->middleware('throttle:30,1')->name('whatsapp.webhook.verify');
 Route::post('/webhooks/whatsapp', [WhatsAppWebhookController::class, 'receive'])->middleware('throttle:120,1')->name('whatsapp.webhook.receive');
 Route::post('/newsletter', [SubscriberController::class, 'store'])->middleware('throttle:5,1')->name('newsletter.store');
