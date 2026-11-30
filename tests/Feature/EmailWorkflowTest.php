@@ -418,6 +418,35 @@ class EmailWorkflowTest extends TestCase
         $this->assertStringNotContainsString('example.com', $sanitized);
     }
 
+    public function test_public_newsletter_image_fallback_serves_only_existing_images(): void
+    {
+        Storage::fake('public');
+        $path = 'newsletters/2026/10/campaign-image.png';
+        Storage::disk('public')->put($path, base64_decode('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVQIHWP4z8DwHwAFgAI/ScL6WQAAAABJRU5ErkJggg=='));
+
+        $response = $this->get(route('newsletter.images.show', [
+            'year' => '2026',
+            'month' => '10',
+            'filename' => 'campaign-image.png',
+        ]));
+
+        $response
+            ->assertOk()
+            ->assertHeader('X-Content-Type-Options', 'nosniff');
+
+        $cacheControl = $response->headers->get('Cache-Control');
+
+        $this->assertStringContainsString('public', $cacheControl);
+        $this->assertStringContainsString('max-age=31536000', $cacheControl);
+        $this->assertStringContainsString('immutable', $cacheControl);
+
+        $this->get('/storage/newsletters/2026/10/missing.png')->assertNotFound();
+
+        $disallowedFile = $this->get('/storage/newsletters/2026/10/not-an-image.pdf');
+
+        $this->assertContains($disallowedFile->getStatusCode(), [403, 404]);
+    }
+
     public function test_admin_can_send_an_immediate_newsletter_preview(): void
     {
         Mail::fake();
