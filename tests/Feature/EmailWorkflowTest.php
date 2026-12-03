@@ -44,12 +44,16 @@ class EmailWorkflowTest extends TestCase
 {
     use RefreshDatabase;
 
-    public function test_branded_whatsapp_link_redirects_to_the_company_number(): void
+    public function test_branded_whatsapp_link_opens_the_hub_widget_on_the_home_page(): void
     {
-        config(['company.whatsapp' => '601112428593']);
-
         $this->get(route('whatsapp.redirect', ['text' => 'Hello CuciNow']))
-            ->assertRedirect('https://wa.me/601112428593?text=Hello%20CuciNow');
+            ->assertRedirect(route('home', ['whatsapp' => 1]));
+
+        $this->get(route('home'))
+            ->assertOk()
+            ->assertSee('https://hub.cucinow.co/widget.js', false)
+            ->assertSee('data-cucinow-wa', false)
+            ->assertDontSee('https://wa.me/', false);
     }
 
     public function test_site_visit_submission_queues_customer_and_team_emails(): void

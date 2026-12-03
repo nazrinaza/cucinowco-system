@@ -69,7 +69,7 @@
                 <p class="hero-lead">Every space has different needs. That's why our team visits first, assesses the job, and arrives fully equipped with the right machinery and cleaning materials for your exact site.</p>
                 <div class="hero-actions">
                     <a href="#site-visit" class="button">Book my free site visit <small>No obligation &middot; Clear quotation</small></a>
-                    <a href="https://wa.me/{{ config('company.whatsapp') }}" class="text-link">Talk to our team <span>&rarr;</span></a>
+                    <button type="button" class="text-link" data-cucinow-wa>Talk to our team <span>&rarr;</span></button>
                 </div>
                 <div class="hero-proof">
                     <div><strong>2000</strong><span>Thursina experience</span></div>
