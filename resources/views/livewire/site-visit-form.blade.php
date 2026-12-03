@@ -5,7 +5,7 @@
             <h2>Site visit request received.</h2>
             <p>Our team will be contacting you shortly to confirm the details, We are looking forward to serve you.</p>
             <p>Reference: <strong>{{ $reference }}</strong></p>
-            <a href="https://wa.me/{{ config('company.whatsapp') }}?text={{ urlencode('Hi CuciNow, my free site visit reference is '.$reference) }}" target="_blank" rel="noopener" class="button">Continue on WhatsApp</a>
+            <button type="button" class="button" data-cucinow-wa>Continue on WhatsApp</button>
         </div>
     @else
         <div class="visit-form-head">

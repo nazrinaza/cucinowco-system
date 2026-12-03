@@ -86,7 +86,14 @@
             <nav class="footer-legal" aria-label="Legal"><a href="{{ route('legal.privacy') }}">Privacy</a><span aria-hidden="true">&middot;</span><a href="{{ route('legal.terms') }}">Terms</a><span aria-hidden="true">&middot;</span><a href="{{ route('legal.service-policy') }}">Service policy</a></nav>
         </div>
     </footer>
-    <livewire:whats-app-enquiry-form />
+    <script src="https://hub.cucinow.co/widget.js" defer></script>
+    <script>
+        window.addEventListener('load', function () {
+            if (new URLSearchParams(window.location.search).has('whatsapp') && window.CuciNowWA) {
+                window.CuciNowWA.open();
+            }
+        });
+    </script>
     @livewireScripts
 </body>
 </html>
