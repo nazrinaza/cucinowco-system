@@ -39,7 +39,7 @@
                 <p class="service-intro">{{ $details['intro'] }}</p>
                 <div class="hero-actions">
                     <a href="{{ route('home') }}#site-visit" class="button">Book my free site visit <small>No obligation &middot; Clear quotation</small></a>
-                    <a href="https://wa.me/{{ config('company.whatsapp') }}?text={{ urlencode('Hi CuciNow, I would like to ask about '.$details['name'].'.') }}" class="text-link" target="_blank" rel="noopener">Ask on WhatsApp <span>&rarr;</span></a>
+                    <button type="button" class="text-link" data-cucinow-wa>Ask on WhatsApp <span>&rarr;</span></button>
                 </div>
             </div>
             <aside class="service-summary">
