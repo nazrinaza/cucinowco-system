@@ -130,12 +130,26 @@ class Agent extends Authenticatable
 
     public function sendVerificationEmail(): void
     {
-        $url = URL::temporarySignedRoute('agents.verify', now()->addMinutes(60), ['agent' => $this->id, 'hash' => sha1($this->email)]);
+        $url = $this->verificationUrl();
         Mail::to($this->email, $this->name)->queue(new AgentAccessMail(
             'Verify your CuciNow agent email',
             "Hello {$this->name}, please verify your email address. HQ will review your application before activating your referral link.",
             'Verify email', $url,
         ));
+    }
+
+    /**
+     * The signature covers only the path and query, not the scheme or host, so the link
+     * still verifies when Cloudflare, an email click-tracker or www/http variants change
+     * how the request reaches Laravel. It lasts a day because agents often open it later.
+     */
+    public function verificationUrl(): string
+    {
+        $parameters = ['agent' => $this->id, 'hash' => sha1($this->email)];
+        $relative = URL::temporarySignedRoute('agents.verify', now()->addHours(24), $parameters, absolute: false);
+        parse_str((string) parse_url($relative, PHP_URL_QUERY), $signature);
+
+        return route('agents.verify', [...$parameters, ...$signature]);
     }
 
     public function sendPasswordResetNotification($token): void
