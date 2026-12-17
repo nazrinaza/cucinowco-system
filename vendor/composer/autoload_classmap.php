@@ -104,6 +104,7 @@ return array(
     'App\\Support\\AgentCommissions' => $baseDir . '/app/Support/AgentCommissions.php',
     'App\\Support\\AgentReporting' => $baseDir . '/app/Support/AgentReporting.php',
     'App\\Support\\ClientIpResolver' => $baseDir . '/app/Support/ClientIpResolver.php',
+    'App\\Support\\CloudflareProxies' => $baseDir . '/app/Support/CloudflareProxies.php',
     'App\\Support\\DocumentEmailHistory' => $baseDir . '/app/Support/DocumentEmailHistory.php',
     'App\\Support\\DocumentEmailRecipients' => $baseDir . '/app/Support/DocumentEmailRecipients.php',
     'App\\Support\\EmailPlainText' => $baseDir . '/app/Support/EmailPlainText.php',

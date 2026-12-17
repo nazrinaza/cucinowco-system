@@ -600,6 +600,7 @@ class ComposerStaticInitee521a8475827814193025509abf0409
         'App\\Support\\AgentCommissions' => __DIR__ . '/../..' . '/app/Support/AgentCommissions.php',
         'App\\Support\\AgentReporting' => __DIR__ . '/../..' . '/app/Support/AgentReporting.php',
         'App\\Support\\ClientIpResolver' => __DIR__ . '/../..' . '/app/Support/ClientIpResolver.php',
+        'App\\Support\\CloudflareProxies' => __DIR__ . '/../..' . '/app/Support/CloudflareProxies.php',
         'App\\Support\\DocumentEmailHistory' => __DIR__ . '/../..' . '/app/Support/DocumentEmailHistory.php',
         'App\\Support\\DocumentEmailRecipients' => __DIR__ . '/../..' . '/app/Support/DocumentEmailRecipients.php',
         'App\\Support\\EmailPlainText' => __DIR__ . '/../..' . '/app/Support/EmailPlainText.php',
