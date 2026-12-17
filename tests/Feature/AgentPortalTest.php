@@ -59,11 +59,49 @@ class AgentPortalTest extends TestCase
         $this->get(route('agents.dashboard'))->assertRedirect(route('agents.account'));
         Mail::assertQueued(AgentAccessMail::class, fn ($mail) => $mail->hasTo('aina@example.com'));
 
-        $url = URL::temporarySignedRoute('agents.verify', now()->addHour(), ['agent' => $agent->id, 'hash' => sha1($agent->email)]);
-        $this->get($url)->assertRedirect(route('agents.login'));
+        $url = $agent->verificationUrl();
+        // Still signed in from registration, so both outcomes land on the account page.
+        $this->get($url)->assertRedirect(route('agents.account'))->assertSessionHas('success');
         $this->assertNotNull($agent->fresh()->email_verified_at);
         $this->assertSame('pending', $agent->fresh()->status);
-        $this->get(str_replace(sha1($agent->email), str_repeat('a', 40), $url))->assertForbidden();
+        $this->get(str_replace(sha1($agent->email), str_repeat('a', 40), $url))->assertRedirect(route('agents.account'))->assertSessionHasErrors('verification');
+    }
+
+    public function test_verification_link_survives_scheme_changes_and_lasts_a_day(): void
+    {
+        $agent = $this->agent(status: 'pending');
+        $agent->forceFill(['email_verified_at' => null])->save();
+        $url = $agent->verificationUrl();
+
+        // Cloudflare or a click-tracker may hand Laravel https where the link said http, or the reverse.
+        $flipped = str_starts_with($url, 'https://') ? 'http://'.substr($url, 8) : 'https://'.substr($url, 7);
+        $this->travel(23)->hours();
+        $this->get($flipped)->assertRedirect(route('agents.login'))->assertSessionHasNoErrors();
+        $this->assertNotNull($agent->fresh()->email_verified_at);
+    }
+
+    public function test_expired_or_tampered_verification_link_explains_how_to_resend(): void
+    {
+        $agent = $this->agent(status: 'pending');
+        $agent->forceFill(['email_verified_at' => null])->save();
+        $url = $agent->verificationUrl();
+
+        $this->get($url.'x')->assertRedirect(route('agents.login'))->assertSessionHasErrors('verification');
+        $this->actingAs($agent, 'agent')->get($url.'x')->assertRedirect(route('agents.account'))->assertSessionHasErrors('verification');
+        auth('agent')->logout();
+        $this->travel(25)->hours();
+        $this->get($url)->assertRedirect(route('agents.login'))->assertSessionHasErrors('verification');
+        $this->assertNull($agent->fresh()->email_verified_at);
+    }
+
+    public function test_client_ip_comes_from_cloudflare_but_cannot_be_spoofed_directly(): void
+    {
+        \Illuminate\Support\Facades\Route::get('/_test-ip', fn (\Illuminate\Http\Request $request) => $request->ip());
+
+        $this->withServerVariables(['REMOTE_ADDR' => '172.64.10.20'])->withHeader('X-Forwarded-For', '203.0.113.7')
+            ->get('/_test-ip')->assertSeeText('203.0.113.7');
+        $this->withServerVariables(['REMOTE_ADDR' => '198.51.100.9'])->withHeader('X-Forwarded-For', '203.0.113.7')
+            ->get('/_test-ip')->assertSeeText('198.51.100.9');
     }
 
     public function test_hq_can_approve_with_existing_qr_and_suspension_blocks_existing_sessions(): void
