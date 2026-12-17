@@ -60,10 +60,11 @@ class AgentPortalTest extends TestCase
         Mail::assertQueued(AgentAccessMail::class, fn ($mail) => $mail->hasTo('aina@example.com'));
 
         $url = $agent->verificationUrl();
-        $this->get($url)->assertRedirect(route('agents.login'));
+        // Still signed in from registration, so both outcomes land on the account page.
+        $this->get($url)->assertRedirect(route('agents.account'))->assertSessionHas('success');
         $this->assertNotNull($agent->fresh()->email_verified_at);
         $this->assertSame('pending', $agent->fresh()->status);
-        $this->get(str_replace(sha1($agent->email), str_repeat('a', 40), $url))->assertRedirect(route('agents.login'))->assertSessionHasErrors('verification');
+        $this->get(str_replace(sha1($agent->email), str_repeat('a', 40), $url))->assertRedirect(route('agents.account'))->assertSessionHasErrors('verification');
     }
 
     public function test_verification_link_survives_scheme_changes_and_lasts_a_day(): void
@@ -86,6 +87,8 @@ class AgentPortalTest extends TestCase
         $url = $agent->verificationUrl();
 
         $this->get($url.'x')->assertRedirect(route('agents.login'))->assertSessionHasErrors('verification');
+        $this->actingAs($agent, 'agent')->get($url.'x')->assertRedirect(route('agents.account'))->assertSessionHasErrors('verification');
+        auth('agent')->logout();
         $this->travel(25)->hours();
         $this->get($url)->assertRedirect(route('agents.login'))->assertSessionHasErrors('verification');
         $this->assertNull($agent->fresh()->email_verified_at);

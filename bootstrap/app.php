@@ -30,8 +30,9 @@ return Application::configure(basePath: dirname(__DIR__))
     ->withExceptions(function (Exceptions $exceptions): void {
         $exceptions->render(function (InvalidSignatureException $exception, Request $request) {
             if ($request->routeIs('agents.verify')) {
-                return redirect()->route('agents.login')->withErrors([
-                    'verification' => 'This verification link has expired or is no longer valid. Sign in and tap "Resend verification" to get a new link.',
+                // A signed-in agent would bounce from login to account and lose the message.
+                return redirect()->route(auth('agent')->check() ? 'agents.account' : 'agents.login')->withErrors([
+                    'verification' => 'This verification link has expired or is no longer valid. Tap "Resend verification" on your account page to get a new one.',
                 ]);
             }
         });

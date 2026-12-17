@@ -127,6 +127,10 @@ class AuthController extends Controller
             AgentActivity::create(['agent_id' => $agent->id, 'action' => 'email.verified']);
         }
 
+        if (Auth::guard('agent')->check()) {
+            return redirect()->route('agents.account')->with('success', 'Email verified. HQ will review your application next.');
+        }
+
         return redirect()->route('agents.login')->with('success', 'Email verified. Sign in to check your HQ approval status.');
     }
 
