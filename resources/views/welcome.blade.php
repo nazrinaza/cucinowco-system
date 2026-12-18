@@ -157,6 +157,30 @@
         </div>
     </section>
 
+    @php($educationVideos = collect(config('education.videos', []))->map(fn ($video) => [...$video, 'id' => \App\Support\YouTube::id($video['youtube'] ?? null), 'short' => \App\Support\YouTube::isShort($video['youtube'] ?? null)])->filter(fn ($video) => $video['id'])->values())
+    @if($educationVideos->isNotEmpty())
+    <section id="education" class="education-section section-pad">
+        <div class="site-shell">
+            <div class="section-heading">
+                <div><p class="eyebrow"><span></span> {{ config('education.eyebrow') }}</p><h2>{!! config('education.heading') !!}</h2></div>
+                <p>{{ config('education.lead') }}</p>
+            </div>
+            <div @class(['education-grid', 'is-shorts' => $educationVideos->every('short')])>
+                @foreach($educationVideos as $video)
+                    <article @class(['education-card', 'is-short' => $video['short']])>
+                        <a class="education-player" href="{{ $video['short'] ? 'https://www.youtube.com/shorts/' : 'https://www.youtube.com/watch?v=' }}{{ $video['id'] }}" target="_blank" rel="noopener" data-youtube-facade="{{ $video['id'] }}" data-youtube-title="{{ $video['title'] }}" aria-label="Play video: {{ $video['title'] }}">
+                            @if($video['short'])<img src="https://i.ytimg.com/vi/{{ $video['id'] }}/oar2.jpg" alt="" loading="lazy" decoding="async" width="1080" height="1920">@else<img src="https://i.ytimg.com/vi/{{ $video['id'] }}/hqdefault.jpg" alt="" loading="lazy" decoding="async" width="480" height="360">@endif
+                            <span class="education-play" aria-hidden="true"></span>
+                        </a>
+                        <h3>{{ $video['title'] }}</h3>
+                        @if(!empty($video['summary']))<p>{{ $video['summary'] }}</p>@endif
+                    </article>
+                @endforeach
+            </div>
+        </div>
+    </section>
+    @endif
+
     @php($clients = [['Maybank.png','Maybank'],['CIMB.png','CIMB'],['Tenaga Nasional.png','Tenaga Nasional'],['University of Malaya.png','University of Malaya'],['UiTM.png','UiTM'],['JKR.png','JKR'],['MRT.png','MRT Corp'],['Perodua.png','Perodua'],['Proton.png','Proton'],['J&T Express.png','J&T Express'],['Firefly.png','Firefly'],['NSG Group.png','NSG Group']])
     <section class="experience-section section-pad">
         <div class="site-shell">
