@@ -9,6 +9,16 @@ class EducationSectionTest extends TestCase
 {
     use RefreshDatabase;
 
+    public function test_shorts_use_vertical_cards_and_thumbnails(): void
+    {
+        config(['education.videos' => [['youtube' => 'https://youtube.com/shorts/khECXfUMSWk', 'title' => 'Vacuum', 'summary' => '']]]);
+
+        $this->get(route('home'))->assertOk()
+            ->assertSee('education-card is-short', false)
+            ->assertSee('https://i.ytimg.com/vi/khECXfUMSWk/oar2.jpg', false)
+            ->assertSee('href="https://www.youtube.com/shorts/khECXfUMSWk"', false);
+    }
+
     public function test_section_is_hidden_until_a_video_link_is_set(): void
     {
         config(['education.videos' => [['youtube' => '', 'title' => 'Placeholder', 'summary' => '']]]);

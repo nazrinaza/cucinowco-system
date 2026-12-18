@@ -9,19 +9,19 @@ return [
     'lead' => 'Short videos from our team on planning, methods and what to expect on the day.',
     'videos' => [
         [
-            'youtube' => '',
-            'title' => 'What happens during a free site visit',
-            'summary' => 'How we check access, surfaces and site conditions before confirming scope.',
+            'youtube' => 'https://youtube.com/shorts/khECXfUMSWk',
+            'title' => 'The vacuum we start every job with',
+            'summary' => 'Why dry dust and debris come out first, before any wet cleaning.',
         ],
         [
-            'youtube' => '',
-            'title' => 'Office carpet deep cleaning, step by step',
-            'summary' => 'From dry vacuuming to extraction and drying time.',
+            'youtube' => 'https://youtube.com/shorts/fs8xWBdJtGw',
+            'title' => 'Floor scrubber for tiles and hard floors',
+            'summary' => 'How a rotary scrubber lifts grime that a mop only spreads around.',
         ],
         [
-            'youtube' => '',
-            'title' => 'Touch points most offices miss',
-            'summary' => 'Door handles, switches, lift buttons and shared equipment.',
+            'youtube' => 'https://youtube.com/shorts/D9s1Ze34uQA',
+            'title' => 'Carpet extractor for a deep clean',
+            'summary' => 'Washing deep into the carpet fibres and pulling the dirty water back out.',
         ],
     ],
 ];

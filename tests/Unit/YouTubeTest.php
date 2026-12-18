@@ -25,6 +25,13 @@ class YouTubeTest extends TestCase
         ];
     }
 
+    public function test_it_flags_shorts_links(): void
+    {
+        $this->assertTrue(YouTube::isShort('https://youtube.com/shorts/khECXfUMSWk'));
+        $this->assertFalse(YouTube::isShort('https://youtu.be/khECXfUMSWk'));
+        $this->assertFalse(YouTube::isShort('https://evil.example/shorts/khECXfUMSWk'));
+    }
+
     #[DataProvider('links')]
     public function test_it_extracts_only_real_youtube_ids(string $value, ?string $expected): void
     {

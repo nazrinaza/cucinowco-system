@@ -16,4 +16,10 @@ final class YouTube
 
         return preg_match($pattern, $value, $match) ? $match[1] : null;
     }
+
+    /** Shorts are vertical, so the card and its thumbnail switch to 9:16. */
+    public static function isShort(?string $value): bool
+    {
+        return self::id($value) !== null && str_contains((string) $value, '/shorts/');
+    }
 }

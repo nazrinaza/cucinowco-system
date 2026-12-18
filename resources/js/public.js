@@ -27,7 +27,7 @@ document.addEventListener('DOMContentLoaded', () => {
             frame.referrerPolicy = 'strict-origin-when-cross-origin';
             frame.allowFullscreen = true;
             const box = document.createElement('div');
-            box.className = 'education-player';
+            box.className = player.className;
             box.append(frame);
             player.replaceWith(box);
             frame.focus();
