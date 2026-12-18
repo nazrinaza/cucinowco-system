@@ -613,6 +613,7 @@ class ComposerStaticInitee521a8475827814193025509abf0409
         'App\\Support\\ReferenceNumber' => __DIR__ . '/../..' . '/app/Support/ReferenceNumber.php',
         'App\\Support\\SitePhotoStorage' => __DIR__ . '/../..' . '/app/Support/SitePhotoStorage.php',
         'App\\Support\\SubscriberSegments' => __DIR__ . '/../..' . '/app/Support/SubscriberSegments.php',
+        'App\\Support\\YouTube' => __DIR__ . '/../..' . '/app/Support/YouTube.php',
         'Attribute' => __DIR__ . '/..' . '/symfony/polyfill-php80/Resources/stubs/Attribute.php',
         'Brick\\Math\\BigDecimal' => __DIR__ . '/..' . '/brick/math/src/BigDecimal.php',
         'Brick\\Math\\BigInteger' => __DIR__ . '/..' . '/brick/math/src/BigInteger.php',

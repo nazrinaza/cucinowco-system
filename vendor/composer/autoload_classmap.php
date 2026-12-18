@@ -117,6 +117,7 @@ return array(
     'App\\Support\\ReferenceNumber' => $baseDir . '/app/Support/ReferenceNumber.php',
     'App\\Support\\SitePhotoStorage' => $baseDir . '/app/Support/SitePhotoStorage.php',
     'App\\Support\\SubscriberSegments' => $baseDir . '/app/Support/SubscriberSegments.php',
+    'App\\Support\\YouTube' => $baseDir . '/app/Support/YouTube.php',
     'Attribute' => $vendorDir . '/symfony/polyfill-php80/Resources/stubs/Attribute.php',
     'Brick\\Math\\BigDecimal' => $vendorDir . '/brick/math/src/BigDecimal.php',
     'Brick\\Math\\BigInteger' => $vendorDir . '/brick/math/src/BigInteger.php',
