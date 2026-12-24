@@ -9,7 +9,7 @@ class BusinessProfileVerificationTest extends TestCase
 {
     use RefreshDatabase;
 
-    private const TAG = '<meta name="business-profile-verification" content="E5KanvBRl0jTqdwfDBqwXN5pvSE4xJ_cSDRvXxlz5FA">';
+    private const TAG = '<meta name="business-profile-verification" content="RS2AlP_2bIIFMZpq_04m4s8kpwDVtNtcHls75D4Ul2Q">';
 
     public function test_homepage_head_carries_the_verification_tag(): void
     {

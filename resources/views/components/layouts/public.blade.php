@@ -23,7 +23,7 @@
     <meta name="theme-color" content="#f5b800">
     @if(request()->routeIs('home'))
     {{-- ChatGPT business profile verification for CuciNow by Thursina; keep while the profile is listed. --}}
-    <meta name="business-profile-verification" content="E5KanvBRl0jTqdwfDBqwXN5pvSE4xJ_cSDRvXxlz5FA">
+    <meta name="business-profile-verification" content="RS2AlP_2bIIFMZpq_04m4s8kpwDVtNtcHls75D4Ul2Q">
     @endif
     <meta property="og:title" content="{{ $title }}">
     <meta property="og:description" content="{{ $description }}">
